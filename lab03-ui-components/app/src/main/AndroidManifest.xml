@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:label="实验3 · Android界面组件" android:icon="@drawable/ic_animal" android:theme="@style/AppTheme" android:allowBackup="false" android:supportsRtl="true">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AnimalListActivity" android:exported="false" android:label="SimpleAdapter 动物列表" />
+        <activity android:name=".DialogActivity" android:exported="false" android:label="自定义 AlertDialog" />
+        <activity android:name=".MenuActivity" android:exported="false" android:label="XML 菜单" />
+        <activity android:name=".ActionModeActivity" android:exported="false" android:label="ActionMode 多选" />
+        <activity android:name=".RecyclerActivity" android:exported="false" android:label="RecyclerView 动物列表" />
+    </application>
+</manifest>

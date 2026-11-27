@@ -1,0 +1,7 @@
+<resources>
+    <string name="lab_title">实验 01 / Android 开发基础</string>
+    <string name="hello">Hello, Android!</string>
+    <string name="description">第一个 Android 工程\nActivity + XML 布局 + 按钮事件\n点击下方按钮，验证应用运行与交互。</string>
+    <string name="button_greet">向 Android 打个招呼</string>
+    <string name="click_result">你好，Android！已点击 %1$d 次。</string>
+</resources>

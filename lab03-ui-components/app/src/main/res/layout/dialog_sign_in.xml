@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:layout_width="match_parent" android:layout_height="72dp"
+        android:gravity="center" android:background="#FFBF29" android:text="ANDROID APP"
+        android:textStyle="bold" android:textSize="24sp" android:textColor="#332400" />
+    <EditText android:id="@+id/username" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:layout_margin="16dp" android:hint="Username" android:inputType="textPersonName" android:autofillHints="username" />
+    <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="16dp"
+        android:hint="Password" android:inputType="textPassword" android:autofillHints="password" />
+</LinearLayout>

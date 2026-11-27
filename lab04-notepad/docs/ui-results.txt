@@ -1,0 +1,3 @@
+PASS: title/body search, create, auto-save, task flags, relaunch persistence, completion, delete, dark theme
+PASS: Storage Access Framework JSON export and append restore, 4 -> 8 notes
+Device: API 33 x86_64 emulator

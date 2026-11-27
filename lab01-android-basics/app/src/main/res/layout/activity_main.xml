@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical"
+    android:padding="32dp" android:background="#F5F7FB">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/lab_title" android:textSize="14sp" android:textColor="#5267A5" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:text="@string/hello" android:textSize="32sp" android:textColor="#152344" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:text="@string/description" android:textSize="16sp" android:textColor="#46536D" />
+    <Button android:id="@+id/greet" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:text="@string/button_greet" />
+    <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:accessibilityLiveRegion="polite" android:textSize="18sp" />
+</LinearLayout>

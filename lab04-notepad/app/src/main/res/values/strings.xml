@@ -1,0 +1,5 @@
+<resources>
+<string name="app_name">拾光笔记</string>
+<string name="notes_count">我的笔记 · %1$d 条</string>
+<string name="tasks_count">待办清单 · %1$d 条</string>
+</resources>
