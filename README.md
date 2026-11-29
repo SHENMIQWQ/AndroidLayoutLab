@@ -4,10 +4,10 @@
 
 | 实验 | 项目目录 | 内容 |
 | --- | --- | --- |
-| 实验1：Android 开发基础 | [lab01-android-basics](lab01-android-basics/) | 第一个 Android 工程、界面与按钮交互、GitHub 同步 |
-| 实验2：Android 界面布局 | [lab02-layouts](lab02-layouts/) | LinearLayout、TableLayout、ConstraintLayout、Compose |
-| 实验3：Android 界面组件 | [lab03-ui-components](lab03-ui-components/) | SimpleAdapter、通知、AlertDialog、XML 菜单、ActionMode、RecyclerView |
-| 期中实验：NotePad 记事本 | [lab04-notepad](lab04-notepad/) | 时间戳、搜索、分类、待办、排序和备份恢复 |
+| 实验1：Android 开发基础 | [实验1_Android开发基础](实验1_Android开发基础/) | 第一个 Android 工程、界面与按钮交互、GitHub 同步 |
+| 实验2：Android 界面布局 | [实验2_Android界面布局](实验2_Android界面布局/) | LinearLayout、TableLayout、ConstraintLayout、Compose |
+| 实验3：Android 界面组件 | [实验3_Android界面组件](实验3_Android界面组件/) | SimpleAdapter、通知、AlertDialog、XML 菜单、ActionMode、RecyclerView |
+| 期中实验：NotePad 记事本 | [期中实验_NotePad记事本](期中实验_NotePad记事本/) | 时间戳、搜索、分类、待办、排序和备份恢复 |
 
 ## 构建
 
@@ -16,7 +16,7 @@
 例如构建实验3（其余实验替换目录名）：
 
 ```powershell
-cd lab03-ui-components
+cd 实验3_Android界面组件
 .\gradlew.bat :app:assembleDebug :app:lintDebug
 ```
 

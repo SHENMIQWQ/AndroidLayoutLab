@@ -4,7 +4,7 @@
 
 ## 打开与运行
 
-Android Studio 打开本目录 `lab01-android-basics`，Gradle 使用 JDK 21，安装 SDK 37 与 Build Tools 36.0.0。同步后运行 `app`（最低 Android 7.0）。
+Android Studio 打开本目录 `实验1_Android开发基础`，Gradle 使用 JDK 21，安装 SDK 37 与 Build Tools 36.0.0。同步后运行 `app`（最低 Android 7.0）。
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :app:lintDebug
@@ -24,7 +24,7 @@ Android Studio 打开本目录 `lab01-android-basics`，Gradle 使用 JDK 21，�
 本实验属于父仓库 `SHENMIQWQ/AndroidLayoutLab`，在仓库根目录统一提交，不在实验目录重复初始化 Git：
 
 ```powershell
-git add lab01-android-basics
+git add 实验1_Android开发基础
 git commit -m "Update Android basics lab"
 git push origin main
 ```

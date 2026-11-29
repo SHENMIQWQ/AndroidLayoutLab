@@ -10,7 +10,7 @@
 
 ## 运行
 
-克隆仓库后，用 Android Studio 打开本目录 `lab02-layouts`，等待 Gradle Sync 后运行 `app`。命令行构建：
+克隆仓库后，用 Android Studio 打开本目录 `实验2_Android界面布局`，等待 Gradle Sync 后运行 `app`。命令行构建：
 
 ```powershell
 .\gradlew.bat :app:assembleDebug

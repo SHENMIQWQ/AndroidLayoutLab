@@ -17,7 +17,7 @@
 
 ## 打开和运行
 
-用 Android Studio **打开本目录 lab04-notepad**。配置 JDK 21、Android SDK Platform 37、Build Tools 36.0.0；最低运行版本 Android 7.0（API 24），targetSdk 35。Gradle Wrapper 9.5.0、AGP 9.3.0。首次同步需要网络下载 Gradle/插件。按自己的 SDK 位置设置 `local.properties`，不应提交此文件。
+用 Android Studio **打开本目录 期中实验_NotePad记事本**。配置 JDK 21、Android SDK Platform 37、Build Tools 36.0.0；最低运行版本 Android 7.0（API 24），targetSdk 35。Gradle Wrapper 9.5.0、AGP 9.3.0。首次同步需要网络下载 Gradle/插件。按自己的 SDK 位置设置 `local.properties`，不应提交此文件。
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :app:lintDebug

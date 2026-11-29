@@ -12,7 +12,7 @@
 
 ## 运行
 
-Android Studio 打开 `lab03-ui-components`，Gradle 运行 JDK 21，SDK 37、Build Tools 36.0.0，最低 Android 7.0。包名 `com.example.androidcomponents`。
+Android Studio 打开 `实验3_Android界面组件`，Gradle 运行 JDK 21，SDK 37、Build Tools 36.0.0，最低 Android 7.0。包名 `com.example.androidcomponents`。
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :app:lintDebug
