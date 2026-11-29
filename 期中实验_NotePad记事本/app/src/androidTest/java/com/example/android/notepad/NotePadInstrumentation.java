@@ -41,19 +41,76 @@ public class NotePadInstrumentation extends Instrumentation {
             JSONArray bad=new JSONArray(only.toString());bad.put(new JSONObject().put("title","bad"));full.put("notes",bad);
             try{repo.restore(full.toString());throw new AssertionError("invalid backup accepted");}catch(JSONException expected){}
             check(repo.list(prefix,"全部",false,0).size()==4,"invalid backup no partial insert");
-            repo.delete(b);check(repo.list(prefix,"全部",false,0).size()==3,"delete");
+            repo.moveToTrash(b);
+            check(repo.list(prefix,"全部",false,0).size()==3
+                    && repo.trash().stream().anyMatch(n -> n.id == b.id), "trash excludes note from search");
+            repo.deletePermanently(b);
+            check(repo.get(b.id) == null, "permanent deletion");
             // Exercise the v2 -> v3 migration against an actual SQLite database.
             try(SQLiteDatabase db=SQLiteDatabase.create(null)){
                 db.execSQL("CREATE TABLE notes (_id INTEGER PRIMARY KEY,title TEXT,note TEXT,created INTEGER,modified INTEGER)");
                 db.execSQL("INSERT INTO notes VALUES (1,'旧笔记','保留正文',123,456)");
-                new NotePadProvider.DatabaseHelper(getTargetContext()).onUpgrade(db,2,3);
-                try(Cursor c=db.rawQuery("SELECT title,note,created,category,todo FROM notes",null)){
-                    check(c.moveToFirst()&&c.getString(0).equals("旧笔记")&&c.getString(1).equals("保留正文")&&c.getLong(2)==123&&c.getString(3).equals("生活")&&c.getInt(4)==0,"non-destructive migration");
+                new NotePadProvider.DatabaseHelper(getTargetContext()).onUpgrade(db,2,4);
+                try(Cursor c=db.rawQuery("SELECT title,note,created,category,todo,deleted_at,reminder_at,checklist FROM notes",null)){
+                    check(c.moveToFirst()&&c.getString(0).equals("旧笔记")&&c.getString(1).equals("保留正文")&&c.getLong(2)==123&&c.getString(3).equals("生活")&&c.getInt(4)==0&&c.getLong(5)==0&&c.getLong(6)==0&&c.getString(7).equals("[]"),"non-destructive migration");
                 }
             }
-            for(NoteRepository.Note n:repo.list(prefix,"全部",false,0))repo.delete(n);
+            a.pinned = true;
+            a.done = false;
+            a.reminderAt = System.currentTimeMillis() + 600_000;
+            a.checklist.add(new NoteRepository.ChecklistItem("买牛奶", true));
+            a.checklist.add(new NoteRepository.ChecklistItem("买面包", false));
+            repo.save(a);
+            check(repo.pendingReminders().stream().anyMatch(n -> n.id == a.id), "active reminder");
+            repo.moveToTrash(a);
+            repo.save(a);
+            check(repo.get(a.id).deletedAt > 0 && repo.pendingReminders().stream().noneMatch(n -> n.id == a.id),
+                    "trash cancels reminder and stale saves cannot revive the note");
+            JSONObject v2 = new JSONObject(repo.backup());
+            JSONArray fields = new JSONArray();
+            for (int i = 0; i < v2.getJSONArray("notes").length(); i++) {
+                JSONObject row = v2.getJSONArray("notes").getJSONObject(i);
+                if (row.getString("title").equals(a.title) && row.getLong("deletedAt") > 0) fields.put(row);
+            }
+            v2.put("notes", fields);
+            check(repo.restore(v2.toString()) == 1, "restore v2 backup");
+            NoteRepository.Note restoredCopy = repo.trash().stream()
+                    .filter(n -> n.id != a.id && n.title.equals(a.title)).findFirst().orElseThrow(AssertionError::new);
+            check(restoredCopy.checklist.size() == 2 && restoredCopy.checklist.get(0).checked
+                    && !restoredCopy.checklist.get(1).checked && restoredCopy.reminderAt == a.reminderAt,
+                    "backup round-trips trash, reminders and checklist");
+            repo.deletePermanently(restoredCopy);
+            repo.restoreFromTrash(a);
+            NoteRepository.Note restored = repo.get(a.id);
+            check(restored.deletedAt == 0 && restored.pinned && restored.category.equals("学习")
+                    && restored.checklist.get(0).text.equals("买牛奶")
+                    && repo.pendingReminders().stream().anyMatch(n -> n.id == a.id),
+                    "restore preserves note and reinstates still-future reminder");
+            restored.done = true;
+            repo.save(restored);
+            check(repo.pendingReminders().stream().noneMatch(n -> n.id == a.id), "completed task cancels reminder");
+
+            JSONObject legacy = new JSONObject().put("format", "notepad-backup").put("version", 1)
+                    .put("notes", new JSONArray().put(new JSONObject().put("title", prefix + " Legacy")
+                            .put("body", "").put("category", "生活").put("created", 100).put("modified", 100)
+                            .put("todo", false).put("done", false).put("pinned", false)));
+            check(repo.restore(legacy.toString()) == 1
+                    && repo.list(prefix + " Legacy", "全部", false, 0).get(0).checklist.isEmpty(),
+                    "legacy v1 backups still restore");
+            String longBody = "一段不相关的内容。前面还有若干句不相关的文字，关键词位于正文的后半段。SQLite 100% _ '";
+            CharSequence resultPreview = SearchPreview.format(longBody, "sqlite 100% _ '", 1, 2);
+            android.text.Spanned spans = (android.text.Spanned) resultPreview;
+            android.text.style.BackgroundColorSpan[] highlights = spans.getSpans(0, spans.length(),
+                    android.text.style.BackgroundColorSpan.class);
+            check(spans.toString().startsWith("…") && highlights.length == 1
+                    && spans.subSequence(spans.getSpanStart(highlights[0]), spans.getSpanEnd(highlights[0]))
+                    .toString().equals("SQLite 100% _ '"), "preview shows literal late match with highlight");
+            for(NoteRepository.Note n:repo.list(prefix,"全部",false,0)) {
+                repo.moveToTrash(n);
+                repo.deletePermanently(n);
+            }
             check(repo.list(prefix,"全部",false,0).isEmpty(),"cleanup");
-            result.putString("stream","PASS: "+checks+" checks (CRUD, timestamps, literal search, filters, sort, backup/restore, migration)\n");finish(Activity.RESULT_OK,result);
+            result.putString("stream","PASS: "+checks+" checks (CRUD, search/highlight, filters, sort, trash, checklist, reminders, backups, migration)\n");finish(Activity.RESULT_OK,result);
         }catch(Throwable e){result.putString("stream","FAIL: "+e+"\n"+android.util.Log.getStackTraceString(e));finish(Activity.RESULT_CANCELED,result);}
     }
     private void seed(NoteRepository repo){

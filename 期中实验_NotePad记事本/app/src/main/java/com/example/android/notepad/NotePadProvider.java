@@ -63,7 +63,7 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
     /**
      * The database version
      */
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
 
     /**
      * A projection map used to select columns from the database
@@ -137,7 +137,10 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
         // Creates a new projection map instance. The map returns a column name
         // given a string. The two are usually equal.
         sNotesProjectionMap = new HashMap<String, String>();
-        for (String column : new String[]{"category", "todo", "done", "pinned"}) sNotesProjectionMap.put(column, column);
+        for (String column : new String[]{"category", "todo", "done", "pinned",
+                "deleted_at", "reminder_at", "checklist"}) {
+            sNotesProjectionMap.put(column, column);
+        }
 
         // Maps the string "_ID" to the column name "_ID"
         sNotesProjectionMap.put(NotePad.Notes._ID, NotePad.Notes._ID);
@@ -197,26 +200,29 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
                    + NotePad.Notes.COLUMN_NAME_TITLE + " TEXT,"
                    + NotePad.Notes.COLUMN_NAME_NOTE + " TEXT,"
                    + NotePad.Notes.COLUMN_NAME_CREATE_DATE + " INTEGER,"
-                   + NotePad.Notes.COLUMN_NAME_MODIFICATION_DATE + " INTEGER, category TEXT NOT NULL DEFAULT '生活', todo INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, pinned INTEGER NOT NULL DEFAULT 0"
+                   + NotePad.Notes.COLUMN_NAME_MODIFICATION_DATE + " INTEGER,"
+                   + "category TEXT NOT NULL DEFAULT '生活', todo INTEGER NOT NULL DEFAULT 0,"
+                   + "done INTEGER NOT NULL DEFAULT 0, pinned INTEGER NOT NULL DEFAULT 0,"
+                   + "deleted_at INTEGER NOT NULL DEFAULT 0, reminder_at INTEGER NOT NULL DEFAULT 0,"
+                   + "checklist TEXT NOT NULL DEFAULT '[]'"
                    + ");");
        }
 
-       /**
-        *
-        * Demonstrates that the provider must consider what happens when the
-        * underlying datastore is changed. In this sample, the database is upgraded the database
-        * by destroying the existing data.
-        * A real application should upgrade the database in place.
-        */
+       /** Upgrade existing databases without replacing any notes. */
        @Override
        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
 
            // Additive migration preserves notes from the original NotePad database.
-           if (oldVersion < 3) {
+           if (oldVersion < 3 && newVersion >= 3) {
                db.execSQL("ALTER TABLE notes ADD COLUMN category TEXT NOT NULL DEFAULT '生活'");
                db.execSQL("ALTER TABLE notes ADD COLUMN todo INTEGER NOT NULL DEFAULT 0");
                db.execSQL("ALTER TABLE notes ADD COLUMN done INTEGER NOT NULL DEFAULT 0");
                db.execSQL("ALTER TABLE notes ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0");
+           }
+           if (oldVersion < 4 && newVersion >= 4) {
+               db.execSQL("ALTER TABLE notes ADD COLUMN deleted_at INTEGER NOT NULL DEFAULT 0");
+               db.execSQL("ALTER TABLE notes ADD COLUMN reminder_at INTEGER NOT NULL DEFAULT 0");
+               db.execSQL("ALTER TABLE notes ADD COLUMN checklist TEXT NOT NULL DEFAULT '[]'");
            }
        }
    }

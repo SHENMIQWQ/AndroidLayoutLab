@@ -2,4 +2,6 @@
 <string name="app_name">拾光笔记</string>
 <string name="notes_count">我的笔记 · %1$d 条</string>
 <string name="tasks_count">待办清单 · %1$d 条</string>
+<string name="reminder_due">提醒 %1$s</string>
+<string name="reminder_past">提醒已到期 · %1$s</string>
 </resources>

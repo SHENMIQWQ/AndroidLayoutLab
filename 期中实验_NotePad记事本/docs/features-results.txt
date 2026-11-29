@@ -1,0 +1,9 @@
+NotePad 2.1 on Android 15 (API 35), x86_64 emulator
+PASS: APK and test APK builds; Android Lint: 0 errors, 2 warnings
+PASS: 25 instrumentation checks (CRUD, search/highlight, filters, sort, trash, checklist, reminders, backups, migration)
+PASS: Installed 2.1 over 2.0, with all four existing demo notes preserved
+PASS: SQLite body search shows one matching note and highlights the match
+PASS: Checklist shows 1/2 completed and preserves check state after reopening
+PASS: Move to trash removes the note from the task list; restoring preserves its checklist
+PASS: One-minute reminder posts a notification after leaving the app; tapping it opens the note
+PASS: Light and dark modes render the updated list and editor
